@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,52,76}
+\definecolor{quiet}{RGB}{68,82,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A linear separation for arithmetic Hilbert depth}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\small\color{quiet}\itshape Arithmetic Hilbert depth and coefficient signs\hfil
+ \normalfont\small\color{quiet}27 December 2026}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill$\square$\par}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A linear separation for arithmetic Hilbert depth\par}
+\medskip
+{\small\color{quiet} Supplement to \emph{Linear bounds for the arithmetic Hilbert depth of polynomials}\\[3pt]
+Research draft for independent review \quad$\cdot$\quad 27 December 2026}
+\end{center}
+\begin{abstract}
+For degree $n$ with nonnegative monomial coefficients we bound the
+arithmetic Hilbert depth by $cn+(c-1)/2+O(1/n)$, where
+$c\log c=c+1$ and $c=3.59112\ldots$.
+This is the optimal bound up to rounding from a relaxation using
+adjacent values. Together with a construction for signed coefficients,
+it gives a gap greater than $0.259n$ for all sufficiently large $n$.
+We also give exact certificates through degree twenty.
+\end{abstract}
+
+\heading{The adjacent-value bound}
+For a polynomial $h$ with $h(0)>0$, call an integer $d\ge0$ feasible if
+\begin{equation}\label{beta}
+ \beta_i^d(h)=\sum_{j=0}^i(-1)^{i-j}\binom{d-j}{i-j}h(j)\ge0
+ \qquad (0\le i\le d).
+\end{equation}
+Its largest feasible $d$ is the arithmetic Hilbert depth $D(h)$.
+Let $C_n$ denote the maximum of $D(h)$ over $h\in\mathbb Z[X]$ of
+degree $n$ with $h(0)>0$ and $h(j)\ge0$ at nonnegative integers.
+Restricting further to nonnegative coefficients of $1,X,\ldots,X^n$
+gives $C_n^+$. B\u al\u anescu and Cimpoea\c s
+\cite[Theorem~3.1]{AH} proved $C_n^+\le 2^{n+1}$.
+The distinction between signs of coefficients and signs of values
+is central to their subsequent Conjecture~1.2 \cite{BC}.
+
+\result{Theorem 1.}
+For $n\ge1$ we have
+\[
+ C_n^+<U_n:=\min_{j\in\mathbb Z,\ j\ge2}
+ \left\{j\left(1+\left(\frac{j}{j-1}\right)^n\right)-1\right\}.
+\]
+Moreover $\lceil U_n\rceil-1$ is the exact maximum when the
+inequalities \eqref{beta} are relaxed to
+\begin{equation}\label{adj}
+ jh(j)\ge (d-j+1)h(j-1)\qquad (1\le j\le d).
+\end{equation}
+
+\result{Proof.}
+Binomial inversion gives
+\[
+ h(j)=\sum_{i=0}^j \binom{d-i}{j-i}\beta_i^d(h)\qquad(0\le j\le d).
+\]
+Indeed the coefficient of $h(k)$ on the right is
+$\binom{d-k}{j-k}\sum_{s=0}^{j-k}(-1)^s\binom{j-k}s$.
+Consequently
+\[
+ jh(j)-(d-j+1)h(j-1)
+  =\sum_{i=1}^j i\binom{d-i}{j-i}\beta_i^d(h)\ge0.
+\]
+\newpage
+For $j\ge2$, nonnegative coefficients and $h(0)>0$ imply
+$h(j)/h(j-1)<(j/(j-1))^n$ by comparing each monomial. Applying
+\eqref{adj} yields the strict bound in Theorem~1 for $j\le d$.
+It is automatic for $j>d$. The minimum exists since the expression
+tends to infinity. Conversely, for any integer $0\le d<U_n$ take
+$h(X)=1+AX^n$. As $A\to\infty$, each ratio for $2\le j\le d$
+approaches its upper bound and $h(1)/h(0)\to\infty$. All the finitely
+many tests \eqref{adj} thus hold for large integral $A$.\finish
+
+\heading{Asymptotics and a gap between the two classes}
+
+\result{Theorem 2.}
+Let $\lambda>0$ solve $\lambda=1+e^{-\lambda}$ and put $c=e^\lambda$.
+Then
+\[
+ U_n=cn+\frac{c-1}{2}+O(n^{-1}),\qquad
+ \liminf_{n\to\infty}\frac{C_n-C_n^+}{n}\ge\frac{181}{47}-c>0.259 .
+\]
+
+\result{Proof.}
+Set $R(x)=(1+e^x)/x$ and $S(x)=(e^x-1)/2$ for $x>0$.
+Since $x^2R'(x)=e^x(x-1)-1$ increases strictly from $-2$ to
+infinity, the unique minimum is $R(\lambda)=c$ and $R''(\lambda)>0$.
+For $x_j=n/(j-1/2)$, we have
+\[
+ n\log\frac{j}{j-1}
+ =2n\operatorname{arctanh}\frac{x_j}{2n}
+ \ge x_j.
+\]
+Hence the objective defining $U_n$ is at least $nR(x_j)+S(x_j)$.
+For bounded $x_j$ in a compact subset of $(0,\infty)$ it equals this
+quantity up to $O(n^{-1})$, by the cubic remainder in the expansion
+of $\operatorname{arctanh}$. Taking $j$ nearest to $n/\lambda+1/2$
+gives $x_j=\lambda+O(n^{-1})$, hence the asserted upper estimate
+by Taylor's theorem at $\lambda$.
+
+For the lower estimate, any minimizing $x_j$ tends to $\lambda$
+by the upper estimate, $S\ge0$ and divergence of $R$ at both ends.
+Near $\lambda$ there are constants $a,b>0$ with
+$R(x)\ge c+a(x-\lambda)^2$ and $S(x)\ge S(\lambda)-b|x-\lambda|$.
+Completing the square gives $U_n\ge nc+S(\lambda)-b^2/(4an)$.
+
+The companion paper \cite[Section~4]{Main} proves superadditivity
+of $M_m=C_{m-1}+1$ and gives $C_{46}=180$ by exact certificates.
+Thus $\liminf C_n/n\ge M_{47}/47=181/47$.
+For a rational comparison take $z=32/25$. Then
+\[
+ e^z\le\sum_{i=0}^4\frac{z^i}{i!}
+       +\frac{z^5}{5!(1-z/6)}
+       =\frac{414494759}{115234375},
+ \qquad c\le R(z)<3.592.
+\]
+Together with Theorem~1 this proves the separation.\finish
+\newpage
+
+\heading{Sharp finite values and reproducible certificates}
+\result{Theorem 3.}
+The following values are exact.
+\[
+\begin{array}{c|rrrrrrc}
+ n&1&2&3&4&5&6&7\le n\le20\\ \hline
+ C_n^+&4&8&10&14&17&19&3n+2
+\end{array}
+\]
+The last entry summarizes fourteen finite computations. We do not
+assume that the pattern persists.
+
+\result{Proof.}
+At depth $d$ the first $d+1$ coefficients of
+$\sum_{j\ge0} h(j)t^j(1-t)^{d-j}$ are the numbers in \eqref{beta}.
+Dividing the series by $1-t$ decreases $d$ by one and replaces
+these coefficients by partial sums through index $d-1$. Therefore
+it suffices to exhibit feasibility at the claimed value $d$ and
+exclude $d+1$.
+
+For example, in degrees three and four take
+\[
+ h_3=7+18X+22X^2+23X^3,\qquad h_4=65+223X+379X^2+243X^4.
+\]
+Direct substitution verifies feasibility at $10$ and $14$,
+respectively. For $h=\sum_{i=0}^n a_iX^i$, expansion gives
+\begin{align*}
+73\beta_1^{11}+22\beta_2^{11}+\beta_5^{11}
+   &=-32a_0-20a_2 && (n=3),\\
+2768\beta_1^{15}+1100\beta_2^{15}+200\beta_3^{15}+3\beta_6^{15}
+   &=-2120a_0-240a_3 && (n=4).
+\end{align*}
+Both right sides are strictly negative. These obstructions require
+only the indicated coefficient signs.
+
+For each $n$ the file \texttt{positive.json} specifies a polynomial
+by its coefficient vector and nonnegative integers $y_1,\ldots,y_{d+1}$.
+The companion \texttt{check.py} verifies that the coefficients are
+nonnegative integers with positive first and last entries, checks
+\eqref{beta} through $d$ by triangular inversion, and verifies
+\[
+ L_r=\sum_{i=1}^{d+1} y_i\beta_i^{d+1}(X^r)\le0
+ \quad(0\le r\le n),\qquad L_0<0.
+\]
+Consequently $\sum_r a_r L_r<0$ for every allowed polynomial,
+excluding $d+1$. The checks use integer arithmetic. The optional
+\texttt{derive.py} reconstructs both certificates by elimination.\finish
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{AH} S.~B\u al\u anescu and M.~Cimpoea\c s,
+\emph{On the arithmetic Hilbert depth},
+\href{https://arxiv.org/abs/2309.10521v2}{arXiv:2309.10521v2}.
+\bibitem{BC} S.~B\u al\u anescu and M.~Cimpoea\c s,
+\emph{On the Hilbert depth of quadratic and cubic functions},
+\href{https://arxiv.org/abs/2402.01478v2}{arXiv:2402.01478v2}.
+\bibitem{Main} \emph{Linear bounds for the arithmetic Hilbert depth of polynomials},
+\href{https://github.com/mdyy-code/polynomial-arithmetic-hilbert-depth/releases/tag/v1.0.0}{research draft v1.0.0}, 27 December 2026.
+\end{thebibliography}
+\endgroup
+\noindent{\small\color{quiet}AI-assisted research draft. This supplement has not undergone
+peer review or Lean formalization.}
+\end{document}

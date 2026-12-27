@@ -26,6 +26,14 @@ For $1\le n\le 50$, subtract from $4n$ the count of entries of $6,16,26,36,47$ a
 
 Run `python check.py` to check both sides of all fifty positive-degree certificates. The optional `python derive.py` reconstructs the data by exact elimination and compares it with the included JSON. The search is unnecessary for verification. No general termination claim is made for the pivot choices.
 
+## Supplement on coefficient signs
+
+[Supplementary paper](supplement/Positive.pdf) · [LaTeX](supplement/Positive.tex) · [Certificate data](supplement/positive.json) · [Checker](supplement/check.py)
+
+Write $C_n^+$ for the extremum when every monomial coefficient must be nonnegative. The supplement bounds it by $cn+(c-1)/2+O(1/n)$, where $c\log c=c+1$ and $c=3.59112\ldots$. In particular the two classes of polynomials have a gap of more than $0.259n$ for all sufficiently large $n$. We give exact values of $C_n^+$ through degree 20, including $C_3^+=10$ compared with $C_3=12$.
+
+The supplement is a written proof with separate integer certificates. No additional Lean formalization is claimed. The optional script `python supplement/derive.py` regenerates these certificates.
+
 ## Reproduction
 
 Use Python 3.10 or later, Git and elan. The toolchain file selects Lean 4.36.0 and the manifest pins Mathlib.

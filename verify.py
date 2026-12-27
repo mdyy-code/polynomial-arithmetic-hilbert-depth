@@ -47,6 +47,7 @@ def main():
             raise SystemExit(f"Unexpected axioms of {name}: {extra}")
     print("PASS. All listed Lean results use only standard axioms.", flush=True)
     run(sys.executable, "check.py")
+    run(sys.executable, "supplement/check.py")
 
 
 if __name__ == "__main__":
