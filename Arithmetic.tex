@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,52,76}
+\definecolor{quiet}{RGB}{68,82,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Linear bounds for the arithmetic Hilbert depth of polynomials}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\small\color{quiet}\itshape Arithmetic Hilbert depth of polynomials\hfil
+ \normalfont\small\color{quiet}27 December 2026}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\hd}{\operatorname{hdepth}}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Linear bounds for the arithmetic Hilbert depth\\[4pt]
+of polynomials\par}
+\medskip
+{\small\color{quiet} Research draft for independent review \quad$\cdot$\quad 27 December 2026}
+\end{center}
+\begin{abstract}
+We give a linear bound in Conjecture~1.2 of B\u al\u anescu and
+Cimpoea\c s using a positive combination of the defining inequalities. A second argument using
+the maximum modulus principle gives $\hd(h)+1<4.039(n+1)$ in degree $n$.
+We determine the sharp bound through degree $50$ by integer certificates
+and show that the sharp bounds divided by degree have a limit in
+$[181/47,4.039]$.
+\end{abstract}
+
+\heading{The question and the generating series}
+For $h\in\mathbb R[X]$ with $h(0)>0$ and $h(j)\ge0$ at all nonnegative
+integers, call $d\in\mathbb Z_{\ge0}$ \emph{feasible} if
+\begin{equation}\label{def}
+ \beta_i^d(h)=\sum_{j=0}^i(-1)^{i-j}\binom{d-j}{i-j}h(j)\ge0
+ \qquad(0\le i\le d).
+\end{equation}
+The largest such $d$ is the arithmetic Hilbert depth $\hd(h)$. Indeed,
+$0$ is feasible and $\beta_1^d\ge0$ implies $d\le h(1)/h(0)$ for $d\ge1$.
+For integer coefficients, B\u al\u anescu and Cimpoea\c s
+\cite[Conjecture~1.2]{BC} asked for a bound depending only on the degree,
+allowing arbitrary coefficient signs. They recorded the bound $2^{n+1}$
+for nonnegative coefficients and proved a general bound of $13$ for
+quadratics, with partial results for cubics. Earlier statements of
+uniform bounds are discussed in Section~5.
+
+\result{Theorem 1.}
+If $\deg h\le n$ and $d$ is feasible, then $d<6(n+1)+4$.
+In fact, $d+1<4039(n+1)/1000$.
+
+\medskip
+Put $m=n+1$ and $e=d+1$. The Newton basis
+$\binom Xk=X(X-1)\cdots(X-k+1)/k!$ gives
+\[
+ H(x)=\sum_{j\ge0}h(j)x^j=\frac{P(x)}{(1-x)^m},\qquad \deg P\le m-1,
+\]
+since $\sum_{j\ge0}\binom jk x^j=x^k/(1-x)^{k+1}$. Therefore
+\begin{equation}\label{B}
+ B_d(t)=(1-t)^d H\left(\frac{t}{1-t}\right)
+ =\frac{(1-t)^e}{(1-2t)^m}Q(t),\quad
+ Q(t)=(1-t)^{m-1}P\left(\frac{t}{1-t}\right).
+\end{equation}
+Here $\deg Q\le m-1$. The first $d+1$ coefficients of $B_d$ are
+$\beta_0^d,\ldots,\beta_d^d$. In the expansion
+$\sum_{j\ge0}h(j)t^j(1-t)^{d-j}$ the terms with $j\le d$ have degree
+at most $d$, and every later term has nonnegative coefficients. Hence
+feasibility is equivalent to coefficientwise nonnegativity of $B_d$.
+It passes to smaller $d$ since $B_{d-1}=B_d/(1-t)$ for $d\ge1$.
+\newpage
+\heading{An elementary proof by positive weights}
+Set $W(t)=(1-2t)^m/(1-t)^e=\sum_{r\ge0}w_rt^r$. Since $WB_d=Q$
+has degree less than $m$, for $d\ge m$ we obtain the identity
+\begin{equation}\label{weights}
+ 0=\sum_{i=0}^m w_{m-i}\beta_i^d(h).
+\end{equation}
+It suffices to prove that $w_0,\ldots,w_m$ are strictly positive
+for large $d$, because $\beta_0^d=h(0)>0$. This argument uses only
+$h(0),\ldots,h(m)$.
+
+\result{Proof of the first bound in Theorem 1.}
+Logarithmic differentiation gives
+\[
+ (1-2t)(1-t)W'(t)=(e-2m+2(m-e)t)W(t).
+\]
+With $w_0=1$ and $w_1=d+1-2m$, coefficient comparison yields
+\begin{equation}\label{recur}
+ r w_r=(d-2m+3r-2)w_{r-1}-2(d-m+r-1)w_{r-2}\qquad(r\ge2).
+\end{equation}
+Suppose $d\ge6m+4$. Then $w_1\ge3w_0$. If $2\le r\le m$ and
+$w_{r-1}\ge3w_{r-2}>0$, then
+\begin{align*}
+ r(w_r-3w_{r-1})
+ &=(d-2m-2)w_{r-1}-2(d-m+r-1)w_{r-2}\\
+ &\ge (d-4m-2r-4)w_{r-2}\ge0 .
+\end{align*}
+Induction now contradicts \eqref{weights} whenever $d$ is feasible.
+This proves the conjectured uniform bound.\finish
+
+\result{A sharper elementary estimate.}
+In fact $d<(3+2\sqrt2)m$ for every feasible $d$. Suppose the reverse
+inequality holds. Fix $1\le r\le m$ and set
+\[
+ C(x)=(1-x)^m(1+x)^{d-m+r}=\sum_k c_k x^k,\qquad A=d-2m+r.
+\]
+Then $c_r=w_r$. Indeed $C(x)=(1+x)^{r-1}W(x/(1+x))$,
+and each term indexed by $i<r$ on the right is a polynomial of
+degree at most $r-1$. Differentiating gives
+$(1-x^2)C'=(A-(d+r)x)C$, so $c_0=1$, $c_1=A$ and
+\[
+ k c_k=A c_{k-1}-(d+r-k+2)c_{k-2}\qquad(2\le k\le r).
+\]
+Since $(\sqrt d-\sqrt r)^2\ge 2m$, we have $A\ge2\sqrt{dr}$.
+Also $(k-1)(d+r-k+2)\le(r-1)(d+2)<rd$ as $d>2r$
+and $s(d+r+1-s)$ increases on $[0,r]$.
+Thus, if $(k-1)c_{k-1}\ge(A/2)c_{k-2}>0$, the recurrence gives
+\[
+ k c_k\ \ge\ \left(A-\frac{2(k-1)(d+r-k+2)}{A}\right)c_{k-1}
+ \ \ge\ (A/2)c_{k-1}>0.
+\]
+The induction starts at $k=1$ and proves $w_r=c_r>0$.
+Again \eqref{weights} rules out feasibility.\finish
+\newpage
+\heading{A bound from the maximum modulus principle}
+\noindent
+\textit{Proof of the second bound in Theorem~1.}
+Take $0<r<1/2$ and $-1<b<1$. The series $B_d$ converges absolutely
+on $|t|=r$. For feasible $d$, we have $|B_d(rz)|\le B_d(r)$
+when $|z|=1$, and $B_d(r)\ge h(0)>0$.
+
+Write $x=(z+z^{-1})/2$. The symmetric Laurent polynomial
+$Q(rz)Q(r/z)$ equals a real polynomial $p(x)$ of degree at most $m-1$,
+since $z^k+z^{-k}$ is a polynomial of degree $k$ in $x$. Put
+\[
+ y_1=\frac{r+1/r}{2},\qquad y_2=\frac{2r+1/(2r)}{2},
+ \qquad y_1>y_2>1.
+\]
+By $|1-sz|^2=2s((s+1/s)/2-x)$ for $s>0$, the estimate on
+$|B_d|^2$ becomes
+\begin{equation}\label{F}
+ F(x)=p(x)\frac{(y_1-x)^e}{(y_2-x)^m},\qquad
+ 0\le F(x)\le F(1)\quad(-1\le x\le1),\qquad F(1)>0 .
+\end{equation}
+The rational function $F$ has growth $O(x^d)$ at infinity.
+
+To compare $F(1)$ with its values on $[-1,b]$, let
+\[
+ X(w)=\frac{b-1}{2}+\frac{1+b}{4}(w+w^{-1}),
+ \qquad D_s(w)=\frac{w-s}{1-sw}.
+\]
+The unit circle maps onto $[-1,b]$ under $X$, and $X$ decreases
+strictly from infinity to $b$ on $(0,1)$. Denote the preimages of
+$1,y_1,y_2$ in this interval by $a,u,v$, respectively. Thus
+$0<u<v<a<1$. For each of these values the other preimage is
+its reciprocal. Consequently
+\[
+ G(w)=w^d F(X(w))\frac{D_v(w)^m}{D_u(w)^e}
+\]
+extends holomorphically across the closed unit disk. The factor
+$w^d$ removes any pole at $0$, $D_v^m$ cancels any pole at $v$,
+and $F(X(w))$ vanishes at $u$ to order at least $e$.
+Each $D_s$ here has modulus one on the circle. By \eqref{F} and
+the maximum modulus principle, $|G(a)|\le F(1)$. Cancelling
+$F(1)$ and using $d=e-1$ gives
+\begin{equation}\label{disk}
+ \left(\frac{a}{D_u(a)}\right)^e D_v(a)^m\le a<1.
+\end{equation}
+
+Choose $r=71/200$ and $b=53/200$. For $s=a,u,v$ respectively,
+the inequalities $k/10^{10}<s<(k+1)/10^{10}$ hold with
+\[
+ k=2451611615,\quad 1663742650,\quad 2337754540,
+\]
+as checked by substitution into $X$. Since $D_s(w)$ increases in
+$w$ and decreases in $s$ on $(0,1)$, the endpoints give
+\[
+ \frac{a}{D_u(a)}>\frac{2984778}{10^6},\qquad
+ D_v(a)>\frac{12077}{10^6},\qquad
+ 2984778^{4039}\,12077^{1000}>10^{6\cdot5039}.
+\]
+These integer comparisons, reproduced in \texttt{check.py}, contradict
+\eqref{disk} raised to the power $1000$ if $1000e\ge4039m$.\finish
+\newpage
+\heading{Sharp bounds in low degrees and a limiting slope}
+Let $C_n$ be the maximum of $\hd(h)$ over polynomials $h\in\mathbb Z[X]$
+of exact degree $n$ satisfying the sign conditions of Section~1.
+This maximum exists by Theorem~1 and the example $(1+X)^n$.
+
+\result{Theorem 2.}
+The sharp bounds through degree 50 are
+\[
+ C_0=1,\qquad C_n=4n-\#\{a\in\{6,16,26,36,47\}: a\le n\}\quad (1\le n\le50).
+\]
+Moreover $\lim_{n\to\infty} C_n/n$ exists and belongs to $[181/47,4.039]$.
+
+\result{Proof of the finite assertions.}
+Constants have depth $1$ by \eqref{def}. For each remaining $n$ let $d$
+be the claimed value. The accompanying \texttt{certificates.json}
+gives integer vectors $c=(c_0,\ldots,c_n)>0$ and
+$y=(y_0,\ldots,y_{d+1})\ge0$ under the keys \texttt{newton} and
+\texttt{dual}. Put $f_k(X)=\binom Xk$. The following are the full
+certificate tests, performed with integers by \texttt{check.py}.
+\[
+ \beta_i^d\left(\sum_{k=0}^n c_k f_k\right)\ge0\quad(0\le i\le d),
+ \qquad S_k=\sum_{i=0}^{d+1} y_i\beta_i^{d+1}(f_k),\quad
+ S_0<0,\quad S_1=\dots=S_n=0.
+\]
+Indeed $n!\sum c_k f_k$ is an admissible integer polynomial of degree
+$n$ since each $f_k(j)\ge0$ for $j\ge0$. Conversely, for any $h$ of
+degree at most $n$, the weighted sum at $d+1$ equals $S_0h(0)$ by
+linearity in the Newton basis. It is strictly negative, excluding $d+1$
+and all larger depths. For example, at $n=3$ one takes
+$c=(7,77,301,411)$ and obtains the obstruction
+\[
+ 360\beta_1^{13}(h)+167\beta_2^{13}(h)+36\beta_3^{13}(h)+
+ \beta_6^{13}(h)=-248h(0).
+\]
+The gap $4n-C_n$ first increases at $6,16,26,36$, and next at $47$. No extrapolation of the finite table is needed.
+The optional program \texttt{derive.py} generates the data by rational
+elimination using \eqref{recur}. The tests use only \eqref{def}.\finish
+
+\result{Proof of the limit.}
+Set $M_m=C_{m-1}+1$ for $m\ge1$. Choose extremizers $h,g$ of degrees
+$m-1,\ell-1$ with depths $d,f$. Consider the series
+\[
+ H_*(x)=(1+x)H_h(x)H_g(x)=\frac{(1+x)P_h(x)P_g(x)}{(1-x)^{m+\ell}}.
+\]
+Its coefficients are nonnegative integers with positive constant term.
+The numerator has degree at most $N=m+\ell-1$ and positive value at $1$,
+since $P_h(1)$ and $P_g(1)$ are the highest Newton coefficients, both
+positive. The polynomials $x^k(1-x)^{N-k}$, $0\le k\le N$, form a
+unit triangular integer basis. Expanding the numerator in this basis
+shows that the coefficients of $H_*$ come from a polynomial of exact
+degree $N$, with integer Newton coefficients. Scaling by $N!$ clears
+denominators. Before scaling, \eqref{B} at $d+f+1$ gives precisely
+$B_d(h)B_f(g)$ since $1+t/(1-t)=1/(1-t)$. Hence
+$M_{m+\ell}\ge M_m+M_\ell$. By Fekete's lemma the limit of $M_m/m$
+is its supremum, bounded above by Theorem~1 and below by
+$M_{47}/47=181/47$. The shift of indices leaves the limit unchanged.\finish
+
+\newpage
+\heading{Comparison with prior bounds and formal verification}
+The conference abstract \cite{FNT} states a bound of $2^{n+1}$ without
+a sign condition on the coefficients. Theorem~3.1 of the cited preprint
+\cite{AH} assumes nonnegative coefficients. The formulation
+of Conjecture~1.2 in \cite{BC} explicitly asks about coefficients of
+arbitrary signs. A separate public project record \cite{TT} reports
+an all-degree argument with bound $(n+1)(2^{n+1}+1)-1$, using positivity
+of a functional annihilating polynomial data. Our elementary proof
+also uses such a functional. We emphasize the linear dependence on
+degree, the sharp finite values and the asymptotic estimates. We make
+no claim of priority for the existence of a uniform bound.
+
+\result{Corollary 3.}
+The inequality $\hd(h)\le 2^{n+1}$ holds even with signed coefficients.
+It is strict in every degree $n\ge3$, including for nonnegative
+coefficients. This answers in the negative the sharpness question
+raised in the introduction of \cite{AH} for those degrees.
+
+\result{Proof.}
+Use Theorem~2 for degrees through three. For $n\ge4$,
+$4.039(n+1)<2^{n+1}$ holds at $n=4$ and persists by induction.
+Theorem~1 gives the result.\finish
+
+\result{Formal verification.}
+The accompanying Lean development over $\mathbb Q$ proves that the
+maximum exists and is at most $6n+9$ for every polynomial of degree
+at most $n$ with $h(0)>0$. In fact the upper bound uses only the
+inequalities through $i=n+1$ whenever $d\ge n+1$. The implementation
+of \eqref{weights} evaluates the coefficient at $m$ directly by the
+vanishing of the $m$th forward difference. It also proves the upper
+bounds $8$ and $12$ in degrees two and three and verifies matching
+examples. The remaining arguments
+are given in this paper, with exact arithmetic checks of the finite
+certificates and the rational comparisons of Section~3.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{AH} S.~B\u al\u anescu and M.~Cimpoea\c s,
+\emph{On the arithmetic Hilbert depth},
+\href{https://arxiv.org/abs/2309.10521v2}{arXiv:2309.10521v2}, Theorem~3.1.
+\bibitem{BC} S.~B\u al\u anescu and M.~Cimpoea\c s,
+\emph{On the Hilbert depth of quadratic and cubic functions},
+\href{https://arxiv.org/abs/2402.01478v2}{arXiv:2402.01478v2} (2024).
+\bibitem{FNT} S.~B\u al\u anescu, \emph{On the arithmetic quasi-depth},
+\href{https://imar.ro/~imar/2024/FNT/FNT-abstracts.pdf}{FNT 2024, abstracts}, p.~1.
+\bibitem{TT} The Omega Institute, \emph{trureturing},
+\href{https://github.com/the-omega-institute/trureturing/issues/17631}{issue 17631},
+opened 16 October 2026, accessed 27 December 2026.
+\end{thebibliography}
+\endgroup
+
+\noindent{\small\color{quiet}This draft was developed with OpenAI ChatGPT/Codex.
+It has not undergone peer review.}
+\end{document}
